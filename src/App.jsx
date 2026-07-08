@@ -1,9 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
-/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-   GLOBAL STYLES  — keyframes + CSS classes only
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 const GlobalStyles = () => (
   <style>{`
     @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&family=Share+Tech+Mono&display=swap');
@@ -56,9 +53,6 @@ const GlobalStyles = () => (
   `}</style>
 );
 
-/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-   SHARED STYLE TOKENS  (pure JS objects)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 const T = {
   // Full-screen layer — covers viewport, flex-centred
   screen: {
@@ -102,9 +96,7 @@ const T = {
   poppins: { fontFamily: "Poppins, sans-serif" },
 };
 
-/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-   NEBULA BACKGROUND STYLE
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
 const nebulaStyle = {
   position: "fixed", inset: 0, width: "100%", height: "100%",
   background: `
@@ -123,9 +115,7 @@ const scanlinesStyle = {
   background: "repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0,240,255,0.012) 3px, rgba(0,240,255,0.012) 4px)",
 };
 
-/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-   DATA
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
 const RIDDLES = [
   { q: "I have keys, but no locks. I have space, but no room. You can enter, but never leave. What am I?",                                        a: "keyboard",  trait: "Brilliant",     hint: "You're using one right now."       },
   { q: "What has to be broken before you can use it?",                                                                                            a: "egg",       trait: "Inspirational", hint: "Found at breakfast."               },
@@ -145,9 +135,7 @@ const TERMINAL_LOGS = [
   "> [STATUS] Perfection sequence active.",
 ];
 
-/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-   HOOK — live viewport width
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
 function useVW() {
   const [w, setW] = useState(() => window.innerWidth);
   useEffect(() => {
@@ -158,9 +146,7 @@ function useVW() {
   return w;
 }
 
-/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-   PARTICLES
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
 const PARTICLE_DATA = Array.from({ length: 70 }, (_, i) => ({
   id: i,
   angle: (360 / 70) * i + (Math.random() - 0.5) * 10,
@@ -190,9 +176,7 @@ function ParticleBurst({ active }) {
   );
 }
 
-/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-   BIG BANG
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
 function BigBang({ onDone }) {
   useEffect(() => { const t = setTimeout(onDone, 1300); return () => clearTimeout(t); }, [onDone]);
   return (
@@ -215,9 +199,7 @@ function BigBang({ onDone }) {
   );
 }
 
-/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-   GOLDEN PULSE
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
 function GoldenPulse() {
   return (
     <div style={{ ...T.screen, zIndex: 30, pointerEvents: "none" }}>
@@ -233,9 +215,7 @@ function GoldenPulse() {
   );
 }
 
-/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-   STAR FIELD
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
 const STAR_DATA = Array.from({ length: 55 }, (_, i) => ({
   id: i,
   left:     `${(i * 17.3 + Math.sin(i) * 33) % 100}%`,
@@ -261,9 +241,7 @@ function StarField() {
   );
 }
 
-/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-   ORBIT WORD
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
 function OrbitWord({ word, index, total, radius }) {
   const angleRad = ((index / Math.max(total, 1)) * 360 - 90) * (Math.PI / 180);
   const ox = Math.cos(angleRad) * radius;
@@ -285,9 +263,7 @@ function OrbitWord({ word, index, total, radius }) {
   );
 }
 
-/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-   ACCESS GATE
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
 function AccessGate({ onUnlock }) {
   const [val, setVal]             = useState("");
   const [wrong, setWrong]         = useState(false);
@@ -392,9 +368,7 @@ function AccessGate({ onUnlock }) {
   );
 }
 
-/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-   RIDDLE CARD
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
 function RiddleCard({ riddle, index, total, onCorrect }) {
   const [val, setVal]           = useState("");
   const [status, setStatus]     = useState("idle");
@@ -543,9 +517,7 @@ function RiddleCard({ riddle, index, total, onCorrect }) {
   );
 }
 
-/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-   TERMINAL OVERLAY
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
 function Terminal({ onClose, solved }) {
   const [lines, setLines] = useState([]);
   const extraLogs = solved === RIDDLES.length
@@ -615,9 +587,7 @@ function Terminal({ onClose, solved }) {
   );
 }
 
-/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-   GALAXY SCREEN
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
 function GalaxyScreen() {
   const [riddleIndex,   setRiddleIndex]   = useState(0);
   const [traits,        setTraits]        = useState([]);
@@ -805,9 +775,7 @@ function GalaxyScreen() {
   );
 }
 
-/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-   ROOT — master viewport wrapper
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
 export default function App() {
   const [step, setStep] = useState(1);
   return (
